@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Emotion Detector</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  </head>
+  <body>
+    <div class="page">
+      <header class="header">
+        <h1 class="title" style="text-align: center;" >Emotion Detector</h1>
+        <p class="subtitle" style="text-align: center;">Enter text to analyze emotion. Graph shows scores per emotion.</p>
+      </header>
+
+      <main class="content">
+        <section class="card input-card">
+          <form id="analyze-form" class="form">
+            <label for="text" class="label">Text</label>
+            <textarea id="text" class="textarea" placeholder="Type your sentence here..." rows="4"></textarea>
+            <div class="actions">
+              <button type="submit" class="btn">Analyze</button>
+            </div>
+          </form>
+        </section>
+
+        <section class="grid">
+          <div class="card result-card">
+            <h2 class="section-title">Final Result</h2>
+            <div id="result" class="result result-highlight">No analysis yet</div>
+            <div class="models">
+              <div class="model model-lr"><span class="model-name badge">LR</span><span id="lr-label" class="model-label">—</span></div>
+              <div class="model model-nb"><span class="model-name badge">NB</span><span id="nb-label" class="model-label">—</span></div>
+              <div class="model model-svm"><span class="model-name badge">SVM</span><span id="svm-label" class="model-label">—</span></div>
+            </div>
+          </div>
+          <div class="card chart-card">
+            <h2 class="section-title">Emotion Scores (Final)</h2>
+            <canvas id="chart" height="220"></canvas>
+            <div id="chart-hint" class="hint">Chart appears when scores are available</div>
+          </div>
+        </section>
+
+        <section class="grid"style="margin-top:16px; ">
+          <div class="card chart-card">
+            <h2 class="section-title">LR Scores</h2>
+            <canvas id="chart-lr" height="180"></canvas>
+            <div id="chart-lr-hint" class="hint">LR chart appears when available</div>
+          </div>
+          <div class="card chart-card">
+            <h2 class="section-title">NB Scores</h2>
+            <canvas id="chart-nb" height="180"></canvas>
+            <div id="chart-nb-hint" class="hint">NB chart appears when available</div>
+          </div>
+          <div class="card chart-card">
+            <h2 class="section-title">SVM Scores</h2>
+            <canvas id="chart-svm" height="180"></canvas>
+            <div id="chart-svm-hint" class="hint">SVM chart appears when available</div>
+          </div>
+        </section>
+
+        <section class="card" style="margin-top:16px; padding: 18px;">
+          <h2 class="section-title">Comparison</h2>
+          <canvas id="chart-compare" height="220"></canvas>
+          <div id="chart-compare-hint" class="hint">Grouped bars show LR, NB, SVM, Final</div>
+        </section>
+      </main>
+
+      <footer class="footer">
+        <span>Made for text emotion analysis</span>
+      </footer>
+    </div>
+
+    <script src="/app.js"></script>
+  </body>
+</html>
